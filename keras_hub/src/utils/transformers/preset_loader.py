@@ -49,6 +49,7 @@ from keras_hub.src.utils.transformers import convert_qwen3_vl
 from keras_hub.src.utils.transformers import convert_qwen_moe
 from keras_hub.src.utils.transformers import convert_roberta
 from keras_hub.src.utils.transformers import convert_sam3
+from keras_hub.src.utils.transformers import convert_siglip
 from keras_hub.src.utils.transformers import convert_smollm3
 from keras_hub.src.utils.transformers import convert_smolvlm2
 from keras_hub.src.utils.transformers import convert_swin_transformer
@@ -154,6 +155,8 @@ class TransformersPresetLoader(PresetLoader):
             self.converter = convert_roberta
         elif model_type == "sam3_video":
             self.converter = convert_sam3
+        elif model_type == "siglip":
+            self.converter = convert_siglip
         elif model_type == "xlm-roberta":
             self.converter = convert_xlm_roberta
         elif model_type == "smollm3":
