@@ -36,6 +36,7 @@ from keras_hub.src.utils.transformers import convert_mpnet
 from keras_hub.src.utils.transformers import convert_muse_glimmer
 from keras_hub.src.utils.transformers import convert_muse_glimmer_assistant
 from keras_hub.src.utils.transformers import convert_openai_privacy_filter
+from keras_hub.src.utils.transformers import convert_opt
 from keras_hub.src.utils.transformers import convert_pali_gemma
 from keras_hub.src.utils.transformers import convert_qwen
 from keras_hub.src.utils.transformers import convert_qwen2_5_vl
@@ -109,6 +110,8 @@ class TransformersPresetLoader(PresetLoader):
             self.converter = convert_gpt_neo_x
         elif model_type == "openai_privacy_filter":
             self.converter = convert_openai_privacy_filter
+        elif model_type == "opt":
+            self.converter = convert_opt
         elif model_type == "llama":
             # TODO: handle other llama versions.
             self.converter = convert_llama3
