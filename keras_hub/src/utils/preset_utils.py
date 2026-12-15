@@ -790,7 +790,12 @@ class KerasPresetLoader(PresetLoader):
             return None
 
         # 2. Check whether the saved dtype is a simple float type.
-        policy_name = saved_dtype.get("config", {}).get("name")
+        if isinstance(saved_dtype, str):
+            policy_name = saved_dtype
+        elif isinstance(saved_dtype, dict):
+            policy_name = saved_dtype.get("config", {}).get("name")
+        else:
+            policy_name = None
         if policy_name and tensor_utils.is_float_dtype(policy_name):
             # If the saved dtype is a float, we can safely cast to the default
             # backend float type.

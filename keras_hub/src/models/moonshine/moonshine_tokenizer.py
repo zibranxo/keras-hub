@@ -1,5 +1,6 @@
 from keras_hub.src.api_export import keras_hub_export
 from keras_hub.src.models.llama.llama_tokenizer import LlamaTokenizer
+from keras_hub.src.models.moonshine.moonshine_backbone import MoonshineBackbone
 
 
 @keras_hub_export(
@@ -60,3 +61,5 @@ class MoonshineTokenizer(LlamaTokenizer):
     # paper, "Moonshine: Speech Recognition for Live Transcription and Voice
     # Commands" (https://arxiv.org/pdf/2410.15608.pdf) serve no purpose in the
     # tokenizer at the moment, and are hence not included in the vocabulary.
+
+    backbone_cls = MoonshineBackbone

@@ -5,6 +5,9 @@ from keras_hub.src.layers.preprocessing.start_end_packer import StartEndPacker
 from keras_hub.src.models.audio_to_text_preprocessor import (
     AudioToTextPreprocessor,
 )
+from keras_hub.src.models.moonshine.moonshine_audio_converter import (
+    MoonshineAudioConverter,
+)
 from keras_hub.src.models.moonshine.moonshine_backbone import MoonshineBackbone
 from keras_hub.src.models.moonshine.moonshine_tokenizer import (
     MoonshineTokenizer,
@@ -81,6 +84,7 @@ class MoonshineAudioToTextPreprocessor(AudioToTextPreprocessor):
 
     backbone_cls = MoonshineBackbone
     tokenizer_cls = MoonshineTokenizer
+    audio_converter_cls = MoonshineAudioConverter
 
     def __init__(
         self,

@@ -302,3 +302,34 @@ class PresetUtilsTest(TestCase):
         self.assertEqual(
             copy_url, "gs://bucket/model/assets/tokenizer/vocabulary.txt"
         )
+
+    def test_resolve_dtype_string_and_dict(self):
+        from keras_hub.src.utils.preset_utils import KerasPresetLoader
+
+        loader = KerasPresetLoader(self.get_temp_dir(), {})
+        # String dtype (e.g. "float32") should not raise AttributeError.
+        resolved = loader._resolve_dtype({"config": {"dtype": "float32"}}, {})
+        self.assertEqual(resolved, keras.config.dtype_policy())
+        # Non-float string dtype should be returned as-is.
+        self.assertEqual(
+            loader._resolve_dtype({"config": {"dtype": "int8"}}, {}), "int8"
+        )
+        # Dict DTypePolicy should resolve to current dtype policy.
+        dict_cfg = {
+            "config": {
+                "dtype": {
+                    "class_name": "DTypePolicy",
+                    "config": {"name": "bfloat16"},
+                }
+            }
+        }
+        self.assertEqual(
+            loader._resolve_dtype(dict_cfg, {}), keras.config.dtype_policy()
+        )
+        # Explicit user dtype takes precedence.
+        self.assertEqual(
+            loader._resolve_dtype(
+                {"config": {"dtype": "float32"}}, {"dtype": "bfloat16"}
+            ),
+            "bfloat16",
+        )
