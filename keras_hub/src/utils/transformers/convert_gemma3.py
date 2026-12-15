@@ -119,7 +119,9 @@ def convert_backbone_config(transformers_config):
         "query_pre_attn_scalar", None
     )
     head_dim = transformer_config.get("head_dim")
-    if query_pre_attn_scalar is not None and head_dim is not None:
+    if head_dim is None:
+        head_dim = 256
+    if query_pre_attn_scalar is not None:
         query_head_dim_normalize = query_pre_attn_scalar == head_dim
     else:
         query_head_dim_normalize = True
@@ -147,7 +149,7 @@ def convert_backbone_config(transformers_config):
         "num_key_value_heads": transformer_config.get("num_key_value_heads", 4),
         "hidden_dim": transformer_config["hidden_size"],
         "intermediate_dim": transformer_config["intermediate_size"],
-        "head_dim": transformer_config["head_dim"],
+        "head_dim": head_dim,
         # Gemma3 models use post-norm and post-attention norm by default
         "use_post_ffw_norm": transformer_config.get("use_post_ffw_norm", True),
         "use_post_attention_norm": transformer_config.get(
