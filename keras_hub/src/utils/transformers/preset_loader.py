@@ -15,6 +15,7 @@ from keras_hub.src.utils.transformers import convert_diffusion_gemma
 from keras_hub.src.utils.transformers import convert_dinov2
 from keras_hub.src.utils.transformers import convert_dinov3
 from keras_hub.src.utils.transformers import convert_distilbert
+from keras_hub.src.utils.transformers import convert_electra
 from keras_hub.src.utils.transformers import convert_embedding_gemma2
 from keras_hub.src.utils.transformers import convert_esm
 from keras_hub.src.utils.transformers import convert_gemma
@@ -77,6 +78,8 @@ class TransformersPresetLoader(PresetLoader):
             self.converter = convert_deit
         elif model_type == "distilbert":
             self.converter = convert_distilbert
+        elif model_type == "electra":
+            self.converter = convert_electra
         elif model_type == "modernbert":
             self.converter = convert_modern_bert
         elif model_type == "mpnet":
