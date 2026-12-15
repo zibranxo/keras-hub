@@ -259,16 +259,16 @@ class DiffusersPresetLoaderTest(TestCase):
             preset_dir,
             "model_index.json",
             {
-                "_class_name": "StableDiffusion3Pipeline",
-                "transformer": ["diffusers", "SD3Transformer2DModel"],
+                "_class_name": "WanPipeline",
+                "transformer": ["diffusers", "WanTransformer3DModel"],
             },
         )
         write_json(
             preset_dir,
             "transformer/config.json",
-            {"_class_name": "SD3Transformer2DModel"},
+            {"_class_name": "WanTransformer3DModel"},
         )
-        with self.assertRaisesRegex(ValueError, "SD3Transformer2DModel"):
+        with self.assertRaisesRegex(ValueError, "WanTransformer3DModel"):
             Backbone.from_preset(preset_dir)
 
     def test_missing_or_null_component_raises(self):

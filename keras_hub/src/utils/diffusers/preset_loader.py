@@ -2,6 +2,7 @@
 
 from keras_hub.src.utils.diffusers import convert_flux
 from keras_hub.src.utils.diffusers import convert_flux2
+from keras_hub.src.utils.diffusers import convert_sd3
 from keras_hub.src.utils.preset_utils import PresetLoader
 from keras_hub.src.utils.preset_utils import check_file_exists
 from keras_hub.src.utils.preset_utils import load_json
@@ -103,6 +104,8 @@ class DiffusersPresetLoader(PresetLoader):
             self.converter = convert_flux
         elif class_name == "Flux2Transformer2DModel":
             self.converter = convert_flux2
+        elif class_name == "SD3Transformer2DModel":
+            self.converter = convert_sd3
         else:
             raise ValueError(
                 "KerasHub has no converter for diffusers transformers of "
@@ -192,6 +195,10 @@ class DiffusersPresetLoader(PresetLoader):
             self.load_component_weights(
                 "transformer", backbone, self.converter.convert_weights
             )
+            if hasattr(self.converter, "convert_component_weights"):
+                self.converter.convert_component_weights(
+                    backbone, self, **kwargs
+                )
         return backbone
 
     def load_task(self, cls, load_weights, load_task_weights, **kwargs):

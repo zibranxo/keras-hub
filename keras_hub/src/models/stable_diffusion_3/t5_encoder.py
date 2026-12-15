@@ -23,7 +23,7 @@ class T5Encoder(keras.Model):
         **kwargs,
     ):
         # === Layers ===
-        self.token_embedding = ReversibleEmbedding(
+        token_embedding = ReversibleEmbedding(
             input_dim=vocabulary_size,
             output_dim=hidden_dim,
             tie_weights=tie_embedding_weights,
@@ -31,12 +31,12 @@ class T5Encoder(keras.Model):
             dtype=dtype,
             name="token_embedding",
         )
-        self.encoder_embedding_dropout = keras.layers.Dropout(
+        encoder_embedding_dropout = keras.layers.Dropout(
             dropout,
             dtype=dtype,
             name="encoder_embedding_dropout",
         )
-        self.encoder_transformer_layers = []
+        encoder_transformer_layers = []
         for i in range(num_layers):
             layer = T5TransformerLayer(
                 is_decoder=False,
@@ -52,13 +52,13 @@ class T5Encoder(keras.Model):
                 dtype=dtype,
                 name=f"transformer_encoder_layer_{i}",
             )
-            self.encoder_transformer_layers.append(layer)
-        self.encoder_layer_norm = T5LayerNorm(
+            encoder_transformer_layers.append(layer)
+        encoder_layer_norm = T5LayerNorm(
             epsilon=layer_norm_epsilon,
             dtype=dtype,
             name="encoder_output_layer_norm",
         )
-        self.encoder_dropout = keras.layers.Dropout(
+        encoder_dropout = keras.layers.Dropout(
             dropout,
             dtype=dtype,
             name="encoder_output_dropout",
@@ -72,19 +72,19 @@ class T5Encoder(keras.Model):
             shape=(None,), dtype="int32", name="padding_mask"
         )
         # Encoder.
-        x = self.token_embedding(encoder_token_id_input)
-        x = self.encoder_embedding_dropout(x)
+        x = token_embedding(encoder_token_id_input)
+        x = encoder_embedding_dropout(x)
         encoder_attention_mask = encoder_padding_mask_input[:, None, :]
         position_bias = None
-        for transformer_layer in self.encoder_transformer_layers:
+        for transformer_layer in encoder_transformer_layers:
             x, position_bias = transformer_layer(
                 x,
                 attention_mask=encoder_attention_mask,
                 position_bias=position_bias,
                 use_causal_mask=False,
             )
-        x = self.encoder_layer_norm(x)
-        x = self.encoder_dropout(x)
+        x = encoder_layer_norm(x)
+        x = encoder_dropout(x)
         sequence_output = x
 
         super().__init__(
@@ -95,6 +95,11 @@ class T5Encoder(keras.Model):
             outputs=sequence_output,
             **kwargs,
         )
+        self.token_embedding = token_embedding
+        self.encoder_embedding_dropout = encoder_embedding_dropout
+        self.encoder_transformer_layers = encoder_transformer_layers
+        self.encoder_layer_norm = encoder_layer_norm
+        self.encoder_dropout = encoder_dropout
 
         # === Config ===
         self.vocabulary_size = vocabulary_size
